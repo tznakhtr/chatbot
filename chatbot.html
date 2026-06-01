@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Chatbot</title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        #chat-box { border: 1px solid #ccc; width: 300px; height: 300px; overflow-y: scroll; padding: 10px; margin-bottom: 10px; }
+        input { width: 220px; }
+    </style>
+</head>
+<body>
+
+    <h2>Chatbot</h2>
+    <div id="chat-box"></div>
+    <div>
+        <input type="text" id="user-input" placeholder="Type 'hello'...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <script>
+        function sendMessage() {
+            const inputField = document.getElementById("user-input");
+            const chatBox = document.getElementById("chat-box");
+            const userText = inputField.value.toLowerCase();
+
+            if (userText.trim() === "") return;
+
+            
+            chatBox.innerHTML += `<p><b>You:</b> ${inputField.value}</p>`;
+
+            
+            let botResponse = "I don't understand that.";
+            if (userText.includes("hello")) {
+                botResponse = "abc";
+            } else if (userText.includes("how are you")) {
+                botResponse = "I am just a bunch of code, but I'm doing great!";
+            }
+
+            
+            chatBox.innerHTML += `<p><b>Bot:</b> ${botResponse}</p>`;
+            inputField.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+    </script>
+</body>
+</html>
